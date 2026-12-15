@@ -346,7 +346,7 @@ PROJECTS = [
     ("lifepass", "LifePass", ["Medical records shared through", "a personal QR code."],
      "1ST PRIZE", "DevHeist", ["React", "Tailwind", "Framer Motion"], scene_qr),
     ("ucar-pulse", "UCAR Pulse", ["AI platform connecting 30+", "University of Carthage", "institutions."],
-     "TOP 5 / 30", "HACK4UCAR 2025", ["Next.js", "FastAPI", "Qdrant"], scene_pulse),
+     "TOP 5 / 30", "HACK4UCAR 2026", ["Next.js", "FastAPI", "Qdrant"], scene_pulse),
     ("scoutsmart", "ScoutSmart", ["AI nature explorer for kids:", "scan plants and animals, earn", "XP, pin discoveries on a map."],
      "HACKATHON BUILD", "Vecna's Algorithm 2.0", ["React Native", "Expo", "Gemini"], scene_explorer),
     ("itgate", "ITGate AI", ["Company-grounded RAG assistant", "running on a local LLM."],
