@@ -112,7 +112,7 @@ def extruded(text, x, y, size, face):
 
 WINS = [("1st", "OPSYNC Hackathon", "IEEE ISIMa CS SBC"),
         ("1st", "DevHeist", "ISIMa DevOps Club"),
-        ("TOP 5", "HACK4UCAR 2025", "out of 30 teams")]
+        ("TOP 5", "HACK4UCAR 2026", "out of 30 teams")]
 wins = []
 for i, (rank, name, org) in enumerate(WINS):
     y = 120 + i * 92
