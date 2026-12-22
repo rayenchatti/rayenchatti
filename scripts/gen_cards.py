@@ -299,6 +299,20 @@ def scene_layers(cx, cy):
     return "".join(out)
 
 
+def scene_mlewi(cx, cy):
+    """Dawra: a flatbread spiral turning over a hot plate, steam rising."""
+    pts = " ".join(f"{math.cos(t / 10) * (6 + t / 10 * 3.6):.1f},{math.sin(t / 10) * (6 + t / 10 * 3.6):.1f}" for t in range(0, 170))
+    out = [f'<g transform="translate({cx},{cy + 34}) scale(1,.55)">',
+           f'<circle r="96" cy="22" fill="#1d2f52"/><circle r="96" fill="{PANEL}" stroke="{STEEL}" stroke-opacity=".7"/>',
+           f'<circle r="70" fill="#24385c"/><g><polyline points="{pts}" fill="none" stroke="{LIGHT}" stroke-width="9" stroke-linecap="round"/>',
+           f'<circle r="6" fill="{ACCENT}"/>',
+           '<animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="9s" repeatCount="indefinite"/></g></g>']
+    for i in range(3):
+        x = cx - 30 + i * 30
+        out.append(f'<path class="steam" style="animation-delay:{-i * 1.1:.1f}s" d="M{x},{cy - 4} q-10,-16 0,-32 t0,-32" fill="none" stroke="{LIGHT}" stroke-width="3" stroke-linecap="round"/>')
+    return "".join(out)
+
+
 def scene_portal(cx, cy):
     """Cinematic 3D Web: a stone door in fog whose leaves swing open, light spilling onto the ground."""
     GLOW = "#FFE2B0"
@@ -339,6 +353,8 @@ def scene_portal(cx, cy):
 
 
 PROJECTS = [
+    ("dawra", "Dawra", ["Demo restaurant site where you", "build and roll your own", "mlewi in 3D."],
+     "CONCEPT DEMO", "dawra-mlewi.netlify.app", ["React", "Three.js", "GSAP"], scene_mlewi),
     ("cinematic-3d-web", "Cinematic 3D", ["Open-source Claude skill: describe", "a scene, get a scroll-driven", "3D website."],
      "OPEN SOURCE", "Claude Code skill", ["Claude", "Three.js", "R3F"], scene_portal),
     ("veritaslearn", "VeritasLearn", ["AI study assistant that turns", "material into lessons, quizzes", "and flashcards."],
@@ -391,6 +407,8 @@ def project_card(slug, name, desc, rank, event, stack, scene):
     @keyframes glow {{ 0%, 15% {{ opacity: .15 }} 50%, 80% {{ opacity: .95 }} 100% {{ opacity: .15 }} }}
     .spill {{ opacity: 0; animation: spill 6s ease-in-out infinite; }}
     @keyframes spill {{ 0%, 15% {{ opacity: 0 }} 50%, 80% {{ opacity: .35 }} 100% {{ opacity: 0 }} }}
+    .steam {{ opacity: 0; animation: steam 3.3s ease-in-out infinite; }}
+    @keyframes steam {{ 0% {{ opacity: 0; transform: translateY(12px) }} 45% {{ opacity: .6 }} 100% {{ opacity: 0; transform: translateY(-18px) }} }}
     .fog {{ animation: fog 6.6s ease-in-out infinite; }}
     @keyframes fog {{ 50% {{ transform: translateX(14px) }} }}
   </style>
